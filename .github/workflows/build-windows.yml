@@ -11,6 +11,10 @@ env:
   ORG_NAME: ${{ github.repository_owner }}
   OS_NAME: windows
 
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 permissions: {}
 
 jobs:

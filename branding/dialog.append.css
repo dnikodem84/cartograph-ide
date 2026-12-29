@@ -1,27 +1,27 @@
 
 .monaco-dialog-box:has(.cartograph-about) .dialog-message-row > .dialog-icon {
-	display: none;
+  display: none;
 }
 
 .monaco-dialog-box:has(.cartograph-about) .dialog-message-row .dialog-message-container::before {
-	content: '';
-	display: block;
-	height: 26px;
-	margin: 4px 0 18px;
-	background: url('./cartograph-wordmark-light.svg') left center / contain no-repeat;
+  content: '';
+  display: block;
+  height: 26px;
+  margin: 4px 0 18px;
+  background: url('./cartograph-wordmark-light.svg') left center / contain no-repeat;
 }
 
 .vs-dark .monaco-dialog-box:has(.cartograph-about) .dialog-message-row .dialog-message-container::before,
 .hc-black .monaco-dialog-box:has(.cartograph-about) .dialog-message-row .dialog-message-container::before {
-	background-image: url('./cartograph-wordmark-dark.svg');
+  background-image: url('./cartograph-wordmark-dark.svg');
 }
 
 .monaco-dialog-box:has(.cartograph-about) .dialog-message-row .dialog-message-container .dialog-message-detail {
-	font-family: var(--monaco-monospace-font);
-	white-space: pre-wrap;
+  font-family: var(--monaco-monospace-font);
+  white-space: pre-wrap;
 }
 
 .monaco-dialog-box .cartograph-about {
-	opacity: 0.7;
-	margin-top: 12px;
+  opacity: 0.7;
+  margin-top: 12px;
 }
