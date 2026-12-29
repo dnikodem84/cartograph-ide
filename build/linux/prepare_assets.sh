@@ -37,7 +37,7 @@ fi
 if [[ "${SHOULD_BUILD_TAR}" != "no" ]]; then
   echo "Building and moving TAR"
   cd "VSCode-linux-${VSCODE_ARCH}"
-  tar czf "../assets/${APP_NAME}-linux-${VSCODE_ARCH}-${RELEASE_VERSION}.tar.gz" .
+  tar czf "../assets/${APP_NAME}-linux-${VSCODE_ARCH}-${ASSET_VERSION}.tar.gz" .
   cd ..
 fi
 

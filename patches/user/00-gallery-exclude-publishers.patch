@@ -1,0 +1,41 @@
+diff --git a/src/vs/platform/extensionManagement/common/extensionGalleryService.ts b/src/vs/platform/extensionManagement/common/extensionGalleryService.ts
+--- a/src/vs/platform/extensionManagement/common/extensionGalleryService.ts
++++ b/src/vs/platform/extensionManagement/common/extensionGalleryService.ts
+@@ -691,7 +691,17 @@
+ 
+ 	getExtensions(extensionInfos: ReadonlyArray<IExtensionInfo>, token: CancellationToken): Promise<IGalleryExtension[]>;
+ 	getExtensions(extensionInfos: ReadonlyArray<IExtensionInfo>, options: IExtensionQueryOptions, token: CancellationToken): Promise<IGalleryExtension[]>;
++	private isExcludedFromGallery(id: string): boolean {
++		const publishers = (this.productService as unknown as { galleryExcludedPublishers?: string[] }).galleryExcludedPublishers ?? [];
++		return publishers.some(publisher => id.toLowerCase().startsWith(`${publisher.toLowerCase()}.`));
++	}
++
+ 	async getExtensions(extensionInfos: ReadonlyArray<IExtensionInfo>, arg1: CancellationToken | IExtensionQueryOptions, arg2?: CancellationToken): Promise<IGalleryExtension[]> {
++		extensionInfos = extensionInfos.filter(extensionInfo => !this.isExcludedFromGallery(extensionInfo.id));
++		if (extensionInfos.length === 0) {
++			return [];
++		}
++
+ 		const extensionGalleryManifest = await this.extensionGalleryManifestService.getExtensionGalleryManifest();
+ 		if (!extensionGalleryManifest) {
+ 			throw new Error('No extension gallery service configured.');
+@@ -1280,6 +1290,9 @@
+ 			for (const rawGalleryExtension of rawGalleryExtensions) {
+ 				const allTargetPlatforms = getAllTargetPlatforms(rawGalleryExtension);
+ 				const extensionIdentifier = { id: getGalleryExtensionId(rawGalleryExtension.publisher.publisherName, rawGalleryExtension.extensionName), uuid: rawGalleryExtension.extensionId };
++				if (this.isExcludedFromGallery(extensionIdentifier.id)) {
++					continue;
++				}
+ 				const includePreRelease = isBoolean(criteria.includePreRelease) ? criteria.includePreRelease : !!criteria.includePreRelease.find(extensionIdentifierWithPreRelease => areSameExtensions(extensionIdentifierWithPreRelease, extensionIdentifier))?.includePreRelease;
+ 				const rawGalleryExtensionVersion = await this.getValidRawGalleryExtensionVersion(
+ 					rawGalleryExtension,
+@@ -1306,6 +1319,9 @@
+ 		for (let index = 0; index < rawGalleryExtensions.length; index++) {
+ 			const rawGalleryExtension = rawGalleryExtensions[index];
+ 			const extensionIdentifier = { id: getGalleryExtensionId(rawGalleryExtension.publisher.publisherName, rawGalleryExtension.extensionName), uuid: rawGalleryExtension.extensionId };
++			if (this.isExcludedFromGallery(extensionIdentifier.id)) {
++				continue;
++			}
+ 			const includePreRelease = isBoolean(criteria.includePreRelease) ? criteria.includePreRelease : !!criteria.includePreRelease.find(extensionIdentifierWithPreRelease => areSameExtensions(extensionIdentifierWithPreRelease, extensionIdentifier))?.includePreRelease;
+ 			const allTargetPlatforms = getAllTargetPlatforms(rawGalleryExtension);
+ 			if (criteria.compatible) {

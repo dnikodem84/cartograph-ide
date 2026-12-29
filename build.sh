@@ -29,6 +29,13 @@ if [[ "${SHOULD_BUILD}" == "yes" ]]; then
 
     npm run gulp "vscode-darwin-${VSCODE_ARCH}-min-packing"
 
+    if [[ -n "${PRODUCT_VERSION}" ]]; then
+      for plist in "../VSCode-darwin-${VSCODE_ARCH}"/*.app/Contents/Info.plist; do
+        plutil -replace CFBundleShortVersionString -string "${PRODUCT_VERSION}" "${plist}"
+        plutil -replace CFBundleVersion -string "${PRODUCT_VERSION}" "${plist}"
+      done
+    fi
+
     find "../VSCode-darwin-${VSCODE_ARCH}" -print0 | xargs -0 touch -c
 
     . ../build_cli.sh

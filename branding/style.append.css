@@ -1,0 +1,21 @@
+
+.monaco-workbench::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	pointer-events: none;
+	background: #0e1116 url('./cartograph-splash.svg') center / min(60vw, 720px) auto no-repeat;
+	animation: cartograph-splash 2.4s ease-out forwards;
+}
+
+@keyframes cartograph-splash {
+	0%, 83% {
+		opacity: 1;
+		visibility: visible;
+	}
+	100% {
+		opacity: 0;
+		visibility: hidden;
+	}
+}

@@ -1,0 +1,11 @@
+
+.monaco-workbench .part.editor > .content .gettingStartedContainer .header h1.product-name {
+	color: transparent;
+	height: 30px;
+	background: url('./cartograph-wordmark-light.svg') left center / contain no-repeat;
+}
+
+.monaco-workbench.vs-dark .part.editor > .content .gettingStartedContainer .header h1.product-name,
+.monaco-workbench.hc-black .part.editor > .content .gettingStartedContainer .header h1.product-name {
+	background-image: url('./cartograph-wordmark-dark.svg');
+}

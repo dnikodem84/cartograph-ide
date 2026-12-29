@@ -42,21 +42,21 @@ setpath "product" "introductoryVideosUrl" "https://go.microsoft.com/fwlink/?link
 setpath "product" "keyboardShortcutsUrlLinux" "https://go.microsoft.com/fwlink/?linkid=832144"
 setpath "product" "keyboardShortcutsUrlMac" "https://go.microsoft.com/fwlink/?linkid=832143"
 setpath "product" "keyboardShortcutsUrlWin" "https://go.microsoft.com/fwlink/?linkid=832145"
-setpath "product" "licenseUrl" "https://github.com/VSCodium/vscodium/blob/master/LICENSE"
-setpath_json "product" "linkProtectionTrustedDomains" '["https://open-vsx.org"]'
+setpath "product" "licenseUrl" "https://github.com/${GH_REPO_PATH}/blob/master/LICENSE"
+setpath_json "product" "linkProtectionTrustedDomains" "${TRUSTED_DOMAINS}"
 setpath "product" "releaseNotesUrl" "https://go.microsoft.com/fwlink/?LinkID=533483#vscode"
-setpath "product" "reportIssueUrl" "https://github.com/VSCodium/vscodium/issues/new"
+setpath "product" "reportIssueUrl" "https://github.com/${GH_REPO_PATH}/issues/new"
 setpath "product" "requestFeatureUrl" "https://go.microsoft.com/fwlink/?LinkID=533482"
 setpath "product" "tipsAndTricksUrl" "https://go.microsoft.com/fwlink/?linkid=852118"
 setpath "product" "twitterUrl" "https://go.microsoft.com/fwlink/?LinkID=533687"
 
 if [[ "${DISABLE_UPDATE}" != "yes" ]]; then
-  setpath "product" "updateUrl" "https://raw.githubusercontent.com/VSCodium/versions/refs/heads/master"
+  setpath "product" "updateUrl" "${UPDATE_URL}"
 
   if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
     setpath "product" "downloadUrl" "https://github.com/VSCodium/vscodium-insiders/releases"
   else
-    setpath "product" "downloadUrl" "https://github.com/VSCodium/vscodium/releases"
+    setpath "product" "downloadUrl" "https://github.com/${ASSETS_REPOSITORY}/releases"
   fi
 fi
 
@@ -93,35 +93,44 @@ if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
   setpath "product" "win32ContextMenu.x64.clsid" "90AAD229-85FD-43A3-B82D-8598A88829CF"
   setpath "product" "win32ContextMenu.arm64.clsid" "7544C31C-BDBF-4DDF-B15E-F73A46D6723D"
 else
-  setpath "product" "nameShort" "VSCodium"
-  setpath "product" "nameLong" "VSCodium"
-  setpath "product" "applicationName" "codium"
-  setpath "product" "linuxIconName" "vscodium"
+  setpath "product" "nameShort" "${APP_NAME}"
+  if [[ "${BETA}" == "yes" ]]; then
+    setpath "product" "nameLong" "${APP_NAME_LONG:-${APP_NAME}} BETA"
+  else
+    setpath "product" "nameLong" "${APP_NAME_LONG:-${APP_NAME}}"
+  fi
+  setpath "product" "productVersion" "${PRODUCT_VERSION}"
+  setpath "product" "applicationName" "${BINARY_NAME}"
+  setpath "product" "dataFolderName" "${DATA_FOLDER_NAME}"
+  setpath "product" "sharedDataFolderName" "${DATA_FOLDER_NAME}-shared"
+  setpath "product" "linuxIconName" "${BINARY_NAME}"
   setpath "product" "quality" "stable"
-  setpath "product" "urlProtocol" "vscodium"
-  setpath "product" "serverApplicationName" "codium-server"
-  setpath "product" "serverDataFolderName" ".vscodium-server"
-  setpath "product" "darwinBundleIdentifier" "com.vscodium"
-  setpath "product" "win32AppUserModelId" "VSCodium.VSCodium"
-  setpath "product" "win32DirName" "VSCodium"
-  setpath "product" "win32MutexName" "vscodium"
-  setpath "product" "win32NameVersion" "VSCodium"
-  setpath "product" "win32RegValueName" "VSCodium"
-  setpath "product" "win32ShellNameShort" "VSCodium"
-  setpath "product" "win32AppId" "{{763CBF88-25C6-4B10-952F-326AE657F16B}"
-  setpath "product" "win32x64AppId" "{{88DA3577-054F-4CA1-8122-7D820494CFFB}"
-  setpath "product" "win32arm64AppId" "{{67DEE444-3D04-4258-B92A-BC1F0FF2CAE4}"
-  setpath "product" "win32UserAppId" "{{0FD05EB4-651E-4E78-A062-515204B47A3A}"
-  setpath "product" "win32x64UserAppId" "{{2E1F05D1-C245-4562-81EE-28188DB6FD17}"
-  setpath "product" "win32arm64UserAppId" "{{57FD70A5-1B8D-4875-9F40-C5553F094828}"
-  setpath "product" "tunnelApplicationName" "codium-tunnel"
-  setpath "product" "win32TunnelServiceMutex" "vscodium-tunnelservice"
-  setpath "product" "win32TunnelMutex" "vscodium-tunnel"
-  setpath "product" "win32ContextMenu.x64.clsid" "D910D5E6-B277-4F4A-BDC5-759A34EEE25D"
-  setpath "product" "win32ContextMenu.arm64.clsid" "4852FC55-4A84-4EA1-9C86-D53BE3DF83C0"
+  setpath "product" "urlProtocol" "${BINARY_NAME}"
+  setpath "product" "serverApplicationName" "${BINARY_NAME}-server"
+  setpath "product" "serverDataFolderName" "${DATA_FOLDER_NAME}-server"
+  setpath "product" "darwinBundleIdentifier" "${BUNDLE_IDENTIFIER}"
+  setpath "product" "win32AppUserModelId" "${WIN32_APP_USER_MODEL_ID}"
+  setpath "product" "win32DirName" "${APP_NAME}"
+  setpath "product" "win32MutexName" "${BINARY_NAME}"
+  setpath "product" "win32NameVersion" "${APP_NAME_LONG:-${APP_NAME}}"
+  setpath "product" "win32RegValueName" "${APP_NAME}"
+  setpath "product" "win32ShellNameShort" "${APP_NAME}"
+  setpath "product" "win32AppId" "{{${WIN32_APP_ID}}"
+  setpath "product" "win32x64AppId" "{{${WIN32_X64_APP_ID}}"
+  setpath "product" "win32arm64AppId" "{{${WIN32_ARM64_APP_ID}}"
+  setpath "product" "win32UserAppId" "{{${WIN32_USER_APP_ID}}"
+  setpath "product" "win32x64UserAppId" "{{${WIN32_X64_USER_APP_ID}}"
+  setpath "product" "win32arm64UserAppId" "{{${WIN32_ARM64_USER_APP_ID}}"
+  setpath "product" "tunnelApplicationName" "${BINARY_NAME}-tunnel"
+  setpath "product" "win32TunnelServiceMutex" "${BINARY_NAME}-tunnelservice"
+  setpath "product" "win32TunnelMutex" "${BINARY_NAME}-tunnel"
+  setpath "product" "win32ContextMenu.x64.clsid" "${WIN32_CONTEXT_MENU_X64_CLSID}"
+  setpath "product" "win32ContextMenu.arm64.clsid" "${WIN32_CONTEXT_MENU_ARM64_CLSID}"
 fi
 
 setpath_json "product" "tunnelApplicationConfig" '{}'
+setpath_json "product" "galleryExcludedPublishers" "${GALLERY_EXCLUDED_PUBLISHERS}"
+setpath_json "product" "trustedExtensionAuthAccess.${AUTH_PROVIDER_ID}" "${AUTH_TRUSTED_EXTENSIONS}"
 
 jsonTmp=$( jq -s '.[0] * .[1]' product.json ../product.json )
 echo "${jsonTmp}" > product.json && unset jsonTmp
@@ -182,6 +191,27 @@ for file in ../patches/user/*.patch; do
 done
 # }}}
 
+# {{{ replace upstream product name in interface text
+grep -rlE 'Visual Studio Code|VS Code|Code - OSS' src/vs extensions --include='*.ts' --include='*.json' --exclude-dir=node_modules --exclude-dir=test --exclude=package-lock.json | while IFS= read -r file; do
+  replace "s/Visual Studio Code|VS Code|Code - OSS/${APP_NAME}/g" "${file}"
+done
+
+replace 's/"label": "VS Code"/"label": "Default"/' product.json
+cat ../branding/gettingStarted.append.css >> src/vs/workbench/contrib/welcomeGettingStarted/browser/media/gettingStarted.css
+cat ../branding/editorgroupview.append.css >> src/vs/workbench/browser/parts/editor/media/editorgroupview.css
+cat ../branding/style.append.css >> src/vs/workbench/browser/media/style.css
+cat ../branding/dialog.append.css >> src/vs/base/browser/ui/dialog/dialog.css
+replace "s/if \\(this\\.useCustomDialog\\) \\{/if (this.useCustomDialog || this.productService.nameShort.length > 0) {/" src/vs/workbench/electron-browser/parts/dialogs/dialog.contribution.ts
+COMPANY_NAME="${COMPANY_NAME}" perl ../branding/patch-source.pl
+replace 's/\\nElectronBuildId: \{4\}//' src/vs/platform/dialogs/electron-browser/dialog.ts
+replace 's/"Sign in with \{0\} to use \{1\} \(1\)"/"Sign in with {0}"/' src/vs/workbench/services/authentication/browser/authenticationExtensionsService.ts
+replace "s|'default': 'welcomePage'|'default': 'none'|" src/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts
+replace "s/this\\.createCompositeBarItem\\(id, name, order, true, true\\)/this.createCompositeBarItem(id, name, order, id !== 'workbench.view.extensions', true)/" src/vs/workbench/browser/parts/compositeBar.ts
+replace "s/if \\(!cachedViewContainer\\) \\{/if (!cachedViewContainer \\&\\& viewContainer.id !== 'workbench.view.extensions') {/" src/vs/workbench/browser/parts/paneCompositeBar.ts
+perl -0pi -e "s/(\\[WORKSPACE_TRUST_ENABLED\\]: \\{\\s*type: 'boolean',\\s*default: )true/\${1}false/" src/vs/workbench/contrib/workspace/browser/workspace.contribution.ts
+replace "s|(VSCODE_LOGO_PATH = ')[^']*'|\\1M20 20H80V80H20Z'|" src/vs/sessions/contrib/aquarium/browser/vscodeLogoPath.ts
+# }}}
+
 set -x
 
 # {{{ install dependencies
@@ -228,7 +258,7 @@ cp package.json{,.bak}
 
 setpath "package" "version" "${RELEASE_VERSION%-insider}"
 
-replace 's|Microsoft Corporation|VSCodium|' package.json
+replace "s|Microsoft Corporation|${COMPANY_NAME}|" package.json
 replace "s|--max-old-space-size=8192|--max-old-space-size=${MAX_OLD_SPACE_SIZE}|" package.json
 
 cp resources/server/manifest.json{,.bak}
@@ -237,8 +267,8 @@ if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
   setpath "resources/server/manifest" "name" "VSCodium - Insiders"
   setpath "resources/server/manifest" "short_name" "VSCodium - Insiders"
 else
-  setpath "resources/server/manifest" "name" "VSCodium"
-  setpath "resources/server/manifest" "short_name" "VSCodium"
+  setpath "resources/server/manifest" "name" "${APP_NAME}"
+  setpath "resources/server/manifest" "short_name" "${APP_NAME}"
 fi
 
 # announcements
@@ -246,46 +276,52 @@ replace "s|\\[\\/\\* BUILTIN_ANNOUNCEMENTS \\*\\/\\]|$( tr -d '\n' < ../announce
 
 ../undo_telemetry.sh
 
-replace 's|Microsoft Corporation|VSCodium|' build/lib/electron.ts
-replace 's|([0-9]) Microsoft|\1 VSCodium|' build/lib/electron.ts
+replace "s|Microsoft Corporation|${COMPANY_NAME}|" build/lib/electron.ts
+replace "s|([0-9]) Microsoft|\\1 ${COMPANY_NAME}|" build/lib/electron.ts
+replace "s|productAppName: product.nameLong|productAppName: product.nameShort|" build/lib/electron.ts
+replace "s/packageJson\\.version\\)/process.env.PRODUCT_VERSION || packageJson.version)/g" build/gulpfile.vscode.linux.ts
+replace "s/Version: pkg\\.version/Version: (process.env.PRODUCT_VERSION || pkg.version)/" build/gulpfile.vscode.win32.ts
+replace "s/'(FileVersion|ProductVersion)': packageJson\\.version/'\\1': process.env.PRODUCT_VERSION || packageJson.version/" build/gulpfile.vscode.ts
+for file in build/darwin/create-dmg.ts build/darwin/create-universal-app.ts build/darwin/sign.ts; do
+  replace "s|product\\.nameLong \\+ '\\.app'|product.nameShort + '.app'|g" "${file}"
+done
 
 if [[ "${OS_NAME}" == "linux" ]]; then
   # microsoft adds their apt repo to sources
   # unless the app name is code-oss
-  # as we are renaming the application to vscodium
+  # as we are renaming the application
   # we need to edit a line in the post install template
-  if [[ "${VSCODE_QUALITY}" == "insider" ]]; then
-    sed -i "s/code-oss/codium-insiders/" resources/linux/debian/postinst.template
-  else
-    sed -i "s/code-oss/codium/" resources/linux/debian/postinst.template
-  fi
+  sed -i "s/code-oss/${BINARY_NAME}/" resources/linux/debian/postinst.template
 
   # fix the packages metadata
   # code.appdata.xml
-  sed -i 's|Visual Studio Code|VSCodium|g' resources/linux/code.appdata.xml
-  sed -i 's|https://code.visualstudio.com/docs/setup/linux|https://github.com/VSCodium/vscodium#download-install|' resources/linux/code.appdata.xml
-  sed -i 's|https://code.visualstudio.com/home/home-screenshot-linux-lg.png|https://vscodium.com/img/vscodium.png|' resources/linux/code.appdata.xml
-  sed -i 's|https://code.visualstudio.com|https://vscodium.com|' resources/linux/code.appdata.xml
+  sed -i "s|Visual Studio Code|${APP_NAME}|g" resources/linux/code.appdata.xml
+  sed -i "s|https://code.visualstudio.com/docs/setup/linux|${HOMEPAGE_URL}|" resources/linux/code.appdata.xml
+  sed -i "s|https://code.visualstudio.com|${HOMEPAGE_URL}|" resources/linux/code.appdata.xml
 
   # control.template
-  sed -i 's|Microsoft Corporation <vscode-linux@microsoft.com>|VSCodium Team https://github.com/VSCodium/vscodium/graphs/contributors|'  resources/linux/debian/control.template
-  sed -i 's|Visual Studio Code|VSCodium|g' resources/linux/debian/control.template
-  sed -i 's|https://code.visualstudio.com/docs/setup/linux|https://github.com/VSCodium/vscodium#download-install|' resources/linux/debian/control.template
-  sed -i 's|https://code.visualstudio.com|https://vscodium.com|' resources/linux/debian/control.template
+  sed -i "s|Microsoft Corporation <vscode-linux@microsoft.com>|${COMPANY_NAME} ${HOMEPAGE_URL}|"  resources/linux/debian/control.template
+  sed -i "s|Visual Studio Code|${APP_NAME}|g" resources/linux/debian/control.template
+  sed -i "s|https://code.visualstudio.com/docs/setup/linux|${HOMEPAGE_URL}|" resources/linux/debian/control.template
+  sed -i "s|https://code.visualstudio.com|${HOMEPAGE_URL}|" resources/linux/debian/control.template
 
   # code.spec.template
-  sed -i 's|Microsoft Corporation|VSCodium Team|' resources/linux/rpm/code.spec.template
-  sed -i 's|Visual Studio Code Team <vscode-linux@microsoft.com>|VSCodium Team https://github.com/VSCodium/vscodium/graphs/contributors|' resources/linux/rpm/code.spec.template
-  sed -i 's|Visual Studio Code|VSCodium|' resources/linux/rpm/code.spec.template
-  sed -i 's|https://code.visualstudio.com/docs/setup/linux|https://github.com/VSCodium/vscodium#download-install|' resources/linux/rpm/code.spec.template
-  sed -i 's|https://code.visualstudio.com|https://vscodium.com|' resources/linux/rpm/code.spec.template
+  sed -i "s|Microsoft Corporation|${COMPANY_NAME}|" resources/linux/rpm/code.spec.template
+  sed -i "s|Visual Studio Code Team <vscode-linux@microsoft.com>|${COMPANY_NAME} ${HOMEPAGE_URL}|" resources/linux/rpm/code.spec.template
+  sed -i "s|Visual Studio Code|${APP_NAME}|g" resources/linux/rpm/code.spec.template
+  sed -i "s|https://code.visualstudio.com/docs/setup/linux|${HOMEPAGE_URL}|" resources/linux/rpm/code.spec.template
+  sed -i "s|https://code.visualstudio.com|${HOMEPAGE_URL}|" resources/linux/rpm/code.spec.template
 
-  # snapcraft.yaml
-  sed -i 's|Visual Studio Code|VSCodium|' resources/linux/rpm/code.spec.template
+  # templates.template
+  sed -i "s|Visual Studio Code|${APP_NAME}|g" resources/linux/debian/templates.template
+  sed -i "s|VS Code|${APP_NAME}|g" resources/linux/debian/templates.template resources/linux/rpm/code.spec.template
+  sed -i "s|Code editing. Redefined.|${APP_NAME} development environment|" resources/linux/debian/control.template resources/linux/rpm/code.spec.template
 elif [[ "${OS_NAME}" == "windows" ]]; then
   # code.iss
-  sed -i 's|https://code.visualstudio.com|https://vscodium.com|' build/win32/code.iss
-  sed -i 's|Microsoft Corporation|VSCodium|' build/win32/code.iss
+  sed -i "s|https://code.visualstudio.com|${HOMEPAGE_URL}|" build/win32/code.iss
+  sed -i "s|Microsoft Corporation|${COMPANY_NAME}|" build/win32/code.iss
+  sed -i "s|Visual Studio Code|${APP_NAME}|g" build/win32/code.iss
+  sed -i "s|VS Code|${APP_NAME}|g" build/win32/code.iss
 fi
 
 cd ..

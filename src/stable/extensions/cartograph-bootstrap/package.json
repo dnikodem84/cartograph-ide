@@ -1,0 +1,52 @@
+{
+  "name": "cartograph-bootstrap",
+  "displayName": "Cartograph Account",
+  "description": "Account sign-in. Installs and updates Cartograph and optional bundles.",
+  "publisher": "wrightwoodstudios",
+  "version": "0.7.1",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "cartographAccount.signIn",
+        "title": "Sign In",
+        "category": "Cartograph Account"
+      },
+      {
+        "command": "cartographAccount.signOut",
+        "title": "Sign Out",
+        "category": "Cartograph Account"
+      },
+      {
+        "command": "cartographAccount.checkForUpdate",
+        "title": "Check for Update",
+        "category": "Cartograph Account"
+      },
+      {
+        "command": "cartographAccount.bundles",
+        "title": "Bundles",
+        "category": "Cartograph Account"
+      },
+      {
+        "command": "cartographAccount.open",
+        "title": "Open",
+        "category": "Cartograph Account"
+      }
+    ],
+    "configurationDefaults": {
+      "workbench.startupEditor": "none"
+    },
+    "authentication": [
+      {
+        "id": "cartograph",
+        "label": "Cartograph"
+      }
+    ]
+  }
+}
