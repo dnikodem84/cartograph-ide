@@ -5,11 +5,15 @@ sub patch {
   my ($path, $edit) = @_;
   local $/;
   open(my $in, '<', $path) or die "open $path: $!";
+  binmode($in);
   my $text = <$in>;
   close($in);
+  my $carriage_returns = ($text =~ s/\r\n/\n/g);
   my $count = $edit->(\$text);
   die "no match in $path" unless $count;
+  $text =~ s/\n/\r\n/g if $carriage_returns;
   open(my $out, '>', $path) or die "write $path: $!";
+  binmode($out);
   print $out $text;
   close($out);
 }
