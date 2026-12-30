@@ -54,6 +54,10 @@ if [[ -n "${CERTIFICATE_OSX_P12_DATA}" ]]; then
   rm "${ZIP_FILE}"
 
   cd ..
+else
+  echo "+ ad hoc signing"
+  codesign --force --deep --sign - "VSCode-darwin-${VSCODE_ARCH}"/*.app
+  codesign --verify --deep --strict "VSCode-darwin-${VSCODE_ARCH}"/*.app
 fi
 
 if [[ "${SHOULD_BUILD_ZIP}" != "no" ]]; then
