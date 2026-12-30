@@ -3,7 +3,7 @@
   "displayName": "Cartograph Account",
   "description": "Account sign-in. Installs and updates Cartograph and optional bundles.",
   "publisher": "wrightwoodstudios",
-  "version": "0.7.1",
+  "version": "0.9.2",
   "engines": {
     "vscode": "^1.90.0"
   },
@@ -31,6 +31,11 @@
       {
         "command": "cartographAccount.bundles",
         "title": "Bundles",
+        "category": "Cartograph Account"
+      },
+      {
+        "command": "cartographAccount.licenceCode",
+        "title": "Enter Licence Code",
         "category": "Cartograph Account"
       },
       {
