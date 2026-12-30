@@ -1,9 +1,9 @@
 {
   "name": "cartograph-bootstrap",
   "displayName": "Cartograph Account",
-  "description": "Account sign-in. Installs and updates Cartograph and optional bundles.",
+  "description": "Account sign-in. Installs and updates Cartograph, optional bundles and SDKs.",
   "publisher": "wrightwoodstudios",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "engines": {
     "vscode": "^1.90.0"
   },
