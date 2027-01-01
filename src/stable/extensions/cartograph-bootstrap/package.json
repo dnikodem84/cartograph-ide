@@ -3,7 +3,7 @@
   "displayName": "Cartograph Account",
   "description": "Account sign-in. Installs and updates Cartograph, optional bundles and SDKs.",
   "publisher": "wrightwoodstudios",
-  "version": "0.9.5",
+  "version": "0.9.7",
   "engines": {
     "vscode": "^1.90.0"
   },
