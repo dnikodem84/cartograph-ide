@@ -103,6 +103,7 @@ else
   setpath "product" "applicationName" "${BINARY_NAME}"
   setpath "product" "dataFolderName" "${DATA_FOLDER_NAME}"
   setpath "product" "sharedDataFolderName" "${DATA_FOLDER_NAME}-shared"
+  setpath "product" "linuxDesktopName" "${BUNDLE_IDENTIFIER}"
   setpath "product" "linuxIconName" "${BINARY_NAME}"
   setpath "product" "quality" "stable"
   setpath "product" "urlProtocol" "${BINARY_NAME}"
